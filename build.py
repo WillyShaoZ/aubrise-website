@@ -24,14 +24,14 @@ ICON_SRC = ROOT.parent / "design" / "icon" / "aubrise-icon-1024.png"
 
 HEADER = """<header class="site-header">
   <div class="container">
-    <a href="./index.html" class="site-logo">
-      <img src="./icon.png" alt="Aubrise icon">
+    <a href="/" class="site-logo">
+      <img src="/icon.png" alt="Aubrise icon">
       <span>Aubrise</span>
     </a>
     <nav class="site-nav">
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./terms.html">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
   </div>
 </header>
@@ -41,9 +41,9 @@ FOOTER = """<footer class="site-footer">
   <div class="container">
     <div>© 2026 Aubrise · Zhen Shao · ABN 13 660 422 503</div>
     <div class="footer-legal">
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./terms.html">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
       <a href="mailto:hello@aubrise.com">hello@aubrise.com</a>
     </div>
   </div>
@@ -65,10 +65,10 @@ def shell(title: str, body: str, description: str = "") -> str:
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./icon.png">
-<link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
-<link rel="stylesheet" href="./styles.css">
+<meta property="og:image" content="/icon.png">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ def render_doc_page(md_path: Path, title: str) -> str:
 
 LANDING_BODY = """
 <section class="hero container">
-  <img src="./icon.png" alt="Aubrise icon" class="icon-hero">
+  <img src="/icon.png" alt="Aubrise icon" class="icon-hero">
   <h1>Aubrise</h1>
   <p class="tagline">
     A gentle morning health companion.<br>
@@ -115,7 +115,7 @@ LANDING_BODY = """
   <a href="#" class="btn-primary" aria-disabled="true" title="Coming soon">
     Download on the App Store
   </a>
-  <a href="./support.html" class="btn-outline">Learn more</a>
+  <a href="/support/" class="btn-outline">Learn more</a>
 </section>
 
 <div class="container">
@@ -200,27 +200,41 @@ def render_landing() -> str:
 def build():
     # Ensure dist exists; overwrite in place (macOS workspace folders can't be rmtree'd)
     DIST.mkdir(parents=True, exist_ok=True)
+    # Clean existing files (best-effort — workspace protection may block unlink)
     for p in DIST.iterdir():
         if p.is_file():
             try:
                 p.unlink()
             except PermissionError:
-                pass  # overwrite instead
+                pass
+    # Also clean old per-section directories if they exist
+    for section in ("privacy", "terms", "support"):
+        d = DIST / section
+        if d.exists():
+            for p in d.iterdir():
+                if p.is_file():
+                    try:
+                        p.unlink()
+                    except PermissionError:
+                        pass
 
-    # Pages
+    # Root landing page
     (DIST / "index.html").write_text(render_landing(), encoding="utf-8")
-    (DIST / "privacy.html").write_text(
-        render_doc_page(APPSTORE / "privacy-policy.md", "Privacy Policy"),
-        encoding="utf-8",
-    )
-    (DIST / "terms.html").write_text(
-        render_doc_page(APPSTORE / "terms-of-service.md", "Terms of Service"),
-        encoding="utf-8",
-    )
-    (DIST / "support.html").write_text(
-        render_doc_page(APPSTORE / "support-page.md", "Support"),
-        encoding="utf-8",
-    )
+
+    # Section pages — use directory/index.html pattern so /privacy resolves
+    # to /privacy/index.html on any static host. No rewrite rules needed.
+    sections = [
+        ("privacy", APPSTORE / "privacy-policy.md", "Privacy Policy"),
+        ("terms", APPSTORE / "terms-of-service.md", "Terms of Service"),
+        ("support", APPSTORE / "support-page.md", "Support"),
+    ]
+    for slug, md_path, title in sections:
+        section_dir = DIST / slug
+        section_dir.mkdir(exist_ok=True)
+        (section_dir / "index.html").write_text(
+            render_doc_page(md_path, title),
+            encoding="utf-8",
+        )
 
     # Assets
     shutil.copy(SRC / "styles.css", DIST / "styles.css")
