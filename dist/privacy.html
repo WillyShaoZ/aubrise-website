@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aubrise is a gentle morning health companion that turns your Apple Watch data into a 30-second read.">
+<meta property="og:title" content="Privacy Policy · Aubrise">
+<meta property="og:description" content="Aubrise is a gentle morning health companion that turns your Apple Watch data into a 30-second read.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Privacy Policy · Aubrise</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="./index.html" class="site-logo">
+      <img src="./icon.png" alt="Aubrise icon">
+      <span>Aubrise</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+<article class="doc-page">
+<h1>Aubrise Privacy Policy</h1>
+<p><strong>Effective date</strong>: 2026-05-01
+<strong>Last updated</strong>: 2026-04-24
+<strong>Published at</strong>: https://aubrise.com/privacy</p>
+<hr />
+<h2>Plain-language summary (read this first)</h2>
+<p><strong>All your health data stays on your iPhone.</strong> We never see your raw heart rate, sleep, or step data. Our servers only receive short anonymized summaries that we feed to an AI model to write you a friendly morning brief. We never link anything to your name, email, or Apple ID.</p>
+<p>If that's all you wanted to know, you can stop reading here. The rest is the formal version.</p>
+<hr />
+<h2>1. Who we are</h2>
+<p>Aubrise is operated by <strong>Zhen Shao</strong>, a sole trader registered in Victoria, Australia.</p>
+<ul>
+<li><strong>Business name</strong>: Aubrise (sole trader)</li>
+<li><strong>Operator</strong>: Zhen Shao</li>
+<li><strong>ABN</strong>: 13 660 422 503</li>
+<li><strong>Registered in</strong>: Victoria, Australia</li>
+<li><strong>Contact</strong>: privacy@aubrise.com</li>
+</ul>
+<p>For postal correspondence (formal notices, legal service), email privacy@aubrise.com first and we will provide a mailing address.</p>
+<p>For EU users: we do not have an establishment in the EU; we act as data controller under GDPR through the Aubrise app.</p>
+<hr />
+<h2>2. What data we handle and where it lives</h2>
+<h3>2.1 Data that stays on your iPhone (never leaves)</h3>
+<ul>
+<li>Raw HealthKit readings: resting heart rate, heart rate variability, sleep stages, blood oxygen, step count, exercise minutes, active energy</li>
+<li>Daily and weekly aggregated summaries</li>
+<li>Your wake-time history, notification preferences, voice-playback toggle</li>
+<li>Your subscription receipt (managed by Apple's StoreKit; we receive a transaction identifier, not your Apple ID)</li>
+</ul>
+<p>This data is stored in Apple's SwiftData container on your device. It's backed up to your iCloud if you have HealthKit iCloud sync enabled — that's a setting you control through iOS Settings → [your name] → iCloud → Health.</p>
+<h3>2.2 Data that reaches our server</h3>
+<p>When you request a daily or weekly brief, the app sends to our Cloudflare Workers backend:</p>
+<ul>
+<li><strong>An anonymous user identifier</strong> (a UUID generated on first launch and stored in your iPhone's Keychain — not linked to your Apple ID, phone, or email)</li>
+<li><strong>Numeric summaries</strong>: last night's sleep duration and efficiency, resting heart rate average, HRV average, SpO2 average, steps count, exercise minutes</li>
+<li><strong>Your preferred language</strong> (en or zh-Hans)</li>
+<li><strong>Your timezone offset</strong></li>
+</ul>
+<p>That's it. No timestamps of individual readings, no raw series, no device identifiers, no location.</p>
+<p>Our server uses these numbers to build a prompt and calls Anthropic's Claude API to generate the brief text. The generated text is sent back to your iPhone and saved locally. <strong>We do not store the brief text on our server.</strong></p>
+<h3>2.3 Data handled by Anthropic (our AI provider)</h3>
+<p>We send the data summary described above to Anthropic's Claude API (https://www.anthropic.com/privacy). Anthropic's enterprise API is contracted with zero retention — no training, no logging beyond the immediate response. We are covered under Anthropic's Commercial Terms of Service.</p>
+<h3>2.4 Data handled by Apple (for payments only)</h3>
+<p>Subscriptions are processed by Apple through StoreKit. Apple is the merchant of record. We receive a subscription transaction identifier from Apple but do not see your payment information, name, address, or Apple ID.</p>
+<h3>2.5 Crash reports (opt-in)</h3>
+<p>If you enable "Share With Developers" in iOS Settings → Privacy &amp; Security → Analytics &amp; Improvements, Apple shares anonymized crash logs with us. You can turn this off at any time.</p>
+<hr />
+<h2>3. Legal basis (GDPR / UK GDPR)</h2>
+<ul>
+<li><strong>Contract</strong>: processing the anonymized summary is necessary to provide the service you asked for (generating the brief)</li>
+<li><strong>Consent</strong>: HealthKit access — you grant this through iOS's native permission prompt; you can revoke at any time in iOS Settings → Privacy &amp; Security → Health → Aubrise</li>
+</ul>
+<p>We do not rely on "legitimate interest" for any processing.</p>
+<hr />
+<h2>4. Profiling and automated decision-making</h2>
+<p>Aubrise does not make automated decisions that produce legal or similarly significant effects about you. The morning brief and weekly report are informational only; they are not used to score, rank, or restrict you in any way.</p>
+<hr />
+<h2>5. Data sharing</h2>
+<p>We do not sell or rent your data. We share data only with:</p>
+<ul>
+<li><strong>Anthropic</strong> (AI brief generation — see §2.3)</li>
+<li><strong>Apple</strong> (subscription processing, crash logs if opted in)</li>
+<li><strong>Cloudflare</strong> (our backend runs on Cloudflare Workers; Cloudflare handles TLS termination and rate-limiting KV)</li>
+</ul>
+<p>We do not share with advertisers, analytics vendors, or data brokers.</p>
+<hr />
+<h2>6. How long we keep data</h2>
+<ul>
+<li><strong>On your iPhone</strong>: until you delete the app or clear Aubrise's data in iOS Settings</li>
+<li><strong>On our server</strong>: rate-limiting counters expire within 24 hours; no other user data is persisted</li>
+<li><strong>In Anthropic's systems</strong>: zero retention beyond immediate API response</li>
+</ul>
+<hr />
+<h2>7. Your rights</h2>
+<p>Under GDPR, UK GDPR, Australia's Privacy Act 1988, and California's CCPA, you have the right to:</p>
+<ul>
+<li>Access: email privacy@aubrise.com with your anonymous user identifier (visible in Settings → About → Anonymous ID). We will confirm what aggregated counters (if any) exist for that ID</li>
+<li>Erasure: delete the app, then email us your ID — we will confirm all server-side counters have expired</li>
+<li>Withdraw consent: revoke HealthKit access in iOS Settings</li>
+<li>Data portability: use iOS Health app's built-in export; we don't hold the raw data</li>
+</ul>
+<p>We will respond to requests within 30 days.</p>
+<hr />
+<h2>8. International data transfers</h2>
+<p>Cloudflare Workers run in the region closest to you (typically AU or US edge nodes). Anthropic's API is hosted in the US. Transfers are covered by Standard Contractual Clauses (SCCs) under GDPR.</p>
+<hr />
+<h2>9. Children</h2>
+<p>Aubrise is not directed at children under 13 (US) / 16 (EU). We do not knowingly collect data from children. If you believe a child has used Aubrise, email privacy@aubrise.com and we will purge any associated identifiers.</p>
+<hr />
+<h2>10. Security</h2>
+<ul>
+<li>TLS 1.3 in transit</li>
+<li>Anonymous UUIDs stored in iOS Keychain (hardware-backed)</li>
+<li>No plaintext user data persisted on our server</li>
+<li>Cloudflare Workers sandboxed V8 isolate execution</li>
+</ul>
+<p>No system is perfectly secure. If you discover a vulnerability, please email security@aubrise.com — we offer a modest bounty for responsible disclosure.</p>
+<hr />
+<h2>11. Changes to this policy</h2>
+<p>We will announce material changes in the app (Settings → About → Privacy policy) and by updating the "Last updated" date above. Continued use after a material change constitutes acceptance.</p>
+<hr />
+<h2>12. Complaints</h2>
+<p>If you believe we have mishandled your data, you can complain to:</p>
+<ul>
+<li><strong>Australia</strong>: Office of the Australian Information Commissioner (OAIC) — https://www.oaic.gov.au</li>
+<li><strong>EU</strong>: your national data protection authority</li>
+<li><strong>UK</strong>: Information Commissioner's Office (ICO) — https://ico.org.uk</li>
+<li><strong>California</strong>: Attorney General — https://oag.ca.gov/privacy</li>
+</ul>
+<p>We'd appreciate you emailing us first at privacy@aubrise.com so we have a chance to make it right.</p>
+<hr />
+<p><strong>Aubrise · Zhen Shao, VIC, Australia</strong></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>© 2026 Aubrise · Zhen Shao · ABN 13 660 422 503</div>
+    <div class="footer-legal">
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="mailto:hello@aubrise.com">hello@aubrise.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

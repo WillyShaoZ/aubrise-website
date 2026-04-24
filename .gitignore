@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Do NOT ignore dist/ — Cloudflare Pages serves from it
